@@ -1,434 +1,1159 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pisos Madero | Restauración de Élite</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Animate on Scroll -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
-    <style>
-        :root {
-            --primary: #000000;
-            --text-gray: #4a4a4a;
-            --bg-soft: #fcfcfc;
-            --white: #ffffff;
-            --wpp-green: #25d366;
-            --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pisos Madero | Especialistas en Parquet, Pisos de Madera y Obras</title>
+<link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/17_eV5cWLLrRdaJxpM-Y_6wtsWLVRm5Nm">
+<meta name="description" content="Restauración profunda de parquet y pisos de madera, pulido sin polvo, hidrolaqueado, colocación de SPC, techos y pintura en CABA y Zona Sur. Cotizá por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style id="siteStyles">
+:root {
+  --bg-light: #f4f6f9;
+  --text-dark: #12151b;
+  --text-muted: #647082;
+  /* COLORES EDITABLES */
+  --accent: #f05a10;
+  --accent-hover: #f05a10;
+  --header-bg: #12151c;
+  --border-subtle: #e2e6ec;
+  --slate-dark: #12151c;
+  --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 16px 36px rgba(0, 0, 0, 0.16);
+}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-        }
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: var(--text-dark);
+  line-height: 1.55;
+  overflow-x: hidden;
+  background-color: var(--bg-light);
+}
+a { text-decoration: none; color: inherit; }
 
-        html {
-            scroll-behavior: smooth;
-        }
+/* FONDO BLANCO ANIMADO */
+.bg-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.bg-canvas canvas { width: 100%; height: 100%; display: block; }
+#app { position: relative; z-index: 1; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
 
-        body {
-            background-color: var(--white);
-            color: var(--primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-            width: 100%;
-        }
+/* HEADER NEGRO SEMITRANSPARENTE */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(14, 17, 23, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+.header-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 0;
+  gap: 20px;
+}
+.logo {
+  font-weight: 900;
+  font-size: 1.3rem;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+.nav-menu { display: flex; align-items: center; gap: 4px; }
+.nav-item {
+  color: #cbd3df;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: all .15s;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.nav-item:hover, .dropdown-group:hover > .nav-item {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+.dropdown-group { position: relative; }
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 580px;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+  padding: 22px 24px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  z-index: 200;
+}
+.dropdown-group:hover .dropdown-menu { display: grid; }
+.dropdown-menu::before { content:""; position: absolute; top:-12px; left:0; right:0; height:14px; }
+.dropdown-menu h6 {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--text-dark);
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 5px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.dropdown-menu a {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  padding: 4px 0;
+  transition: .15s;
+}
+.dropdown-menu a:hover { color: var(--accent); font-weight: 700; transform: translateX(3px); }
 
-        /* HEADER PREMIUM */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 20px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(20px);
-            z-index: 1000;
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-            transition: var(--transition);
-        }
+.header-actions { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+.wa-link-text { color: #cbd3df; font-size: 13px; font-weight: 700; }
 
-        .logo {
-            font-weight: 900;
-            font-size: 1.4rem;
-            letter-spacing: -1px;
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
+/* INSTAGRAM ICON LINK */
+.ig-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: all .2s;
+}
+.ig-btn:hover { background: #E1306C; border-color: #E1306C; color: #fff; }
 
-        nav a {
-            text-decoration: none;
-            color: var(--primary);
-            margin-left: 20px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: var(--transition);
-        }
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  cursor: pointer;
+  transition: background .15s, transform .15s;
+}
+.btn-accent:hover { background: var(--accent-hover); transform: translateY(-1px); }
 
-        nav a:hover { opacity: 0.5; }
+/* HERO */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(290px, 1fr);
+  gap: 20px;
+  padding: 24px 0 0;
+}
+.hero-slider-card {
+  position: relative;
+  background: var(--slate-dark);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+  min-height: 460px;
+}
+.slide-item {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .6s ease, visibility .6s;
+  display: flex;
+  align-items: center;
+}
+.slide-item.active { opacity: 1; visibility: visible; }
+.slide-item img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s;
+  cursor: pointer;
+}
+.slide-item:hover img { transform: scale(1.04); }
 
-        /* HERO - FULL IMAGE */
-        .hero {
-            height: 100vh;
-            min-height: 600px;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            background: url('https://lh3.googleusercontent.com/d/1Prfx8t_YBhbjlAZv8Ved2PtL3kkCDUZP') center/cover no-repeat;
-            color: white;
-            text-align: center;
-            padding: 0 20px;
-        }
+.slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(16,19,26,0.96) 0%, rgba(16,19,26,0.70) 58%, rgba(16,19,26,0.18) 100%);
+  pointer-events: none;
+}
+.slide-content {
+  position: relative;
+  z-index: 3;
+  width: 68%;
+  padding: 42px 24px 44px 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  color: #fff;
+}
+.badge-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+.slide-content h1 {
+  font-size: clamp(2rem, 3.8vw, 2.6rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -.6px;
+}
+.slide-content h1 small {
+  display: block;
+  color: #cbd3df;
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.slide-content p { font-size: 13.5px; color: #b7c0ce; max-width: 440px; }
 
-        .hero::before {
-            content: '';
-            position: absolute;
-            top:0; left:0; width:100%; height:100%;
-            background: rgba(0,0,0,0.4);
-        }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-pill {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.22);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: #fff;
+}
+.chip-pill.solid { background: var(--accent); border-color: var(--accent); }
 
-        .hero-content {
-            position: relative;
-            z-index: 10;
-            max-width: 900px;
-            width: 100%;
-        }
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: #fff;
+  color: var(--text-dark);
+  cursor: pointer;
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  transition: .15s;
+}
+.slider-arrow:hover { background: var(--accent); color: #fff; }
+.slider-arrow.prev { left: 16px; }
+.slider-arrow.next { right: 16px; }
 
-        .hero h1 {
-            font-size: clamp(2.5rem, 10vw, 6rem); /* Tamaño fluido */
-            font-weight: 900;
-            line-height: 0.9;
-            letter-spacing: -2px;
-            margin-bottom: 25px;
-            text-transform: uppercase;
-        }
+.slider-dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: 7px;
+  background: rgba(14, 16, 20, 0.75);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.slider-dots button {
+  width: 16px;
+  height: 4px;
+  border-radius: 2px;
+  border: 0;
+  background: rgba(255,255,255,0.3);
+  cursor: pointer;
+  transition: .2s;
+}
+.slider-dots button.active { width: 26px; background: var(--accent); }
 
-        .hero p {
-            font-size: clamp(0.8rem, 2vw, 1.1rem);
-            font-weight: 400;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-bottom: 40px;
-        }
+/* TARJETA LATERAL HERO */
+.hero-side-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--slate-dark);
+  box-shadow: var(--shadow-card);
+  min-height: 460px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px;
+  color: #fff;
+}
+.hero-side-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s;
+  cursor: pointer;
+}
+.hero-side-card:hover img { transform: scale(1.04); }
+.hero-side-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(16,19,26,0.85) 0%, rgba(16,19,26,0.3) 40%, rgba(16,19,26,0.96) 100%);
+  pointer-events: none;
+}
+.hero-side-card > div { position: relative; z-index: 3; }
 
-        /* BOTONES */
-        .btn-main {
-            display: inline-block;
-            padding: 18px 35px;
-            background: var(--white);
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 0.8rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            transition: var(--transition);
-            border: none;
-            cursor: pointer;
-        }
+.side-top { display: flex; justify-content: space-between; align-items: center; }
+.side-bottom { display: flex; flex-direction: column; gap: 10px; }
+.side-pill {
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  align-self: flex-start;
+}
+.hero-side-card h3 {
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -.4px;
+  color: #fff;
+}
+.hero-side-card p { font-size: 13.5px; color: #d1d7e2; }
+.side-cta {
+  background: #fff;
+  color: var(--text-dark);
+  font-size: 12.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+  padding: 13px;
+  border-radius: 999px;
+  text-align: center;
+  transition: all .2s;
+  display: block;
+}
+.hero-side-card:hover .side-cta { background: var(--accent); color: #fff; }
 
-        .btn-main:hover {
-            transform: scale(1.05);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-        }
+/* SECCIONES BASE */
+section { padding: 42px 0; }
+.section-header { margin-bottom: 24px; }
+.section-header h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 900;
+  letter-spacing: -.6px;
+  color: var(--text-dark);
+}
+.section-header p { color: var(--text-muted); font-size: 14.5px; margin-top: 4px; }
 
-        /* SECCIÓN SERVICIOS */
-        .section-services {
-            padding: 80px 5%;
-            background: var(--white);
-        }
+/* GALERÍA 4 COLUMNAS (2 FILAS DE 4 = 8 TRABAJOS) */
+.tiles-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.photo-tile {
+  position: relative;
+  height: 380px;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  color: #ffffff;
+  background: var(--slate-dark);
+  box-shadow: var(--shadow-card);
+  transition: transform .25s, box-shadow .25s;
+}
+.photo-tile:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+.photo-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s;
+  cursor: pointer;
+}
+.photo-tile:hover img { transform: scale(1.06); }
+.photo-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(12, 14, 18, 0.96) 12%, rgba(12, 14, 18, 0.58) 52%, rgba(12, 14, 18, 0.08) 85%);
+  z-index: 1;
+  pointer-events: none;
+}
+.tile-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+.tile-tag {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  letter-spacing: .5px;
+}
+.tile-content h3 {
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 5px;
+  color: #ffffff;
+}
+.tile-content p {
+  font-size: 12.5px;
+  color: #d1d7e2;
+  margin-bottom: 12px;
+  line-height: 1.38;
+}
+.tile-btn {
+  display: inline-block;
+  background: #ffffff;
+  color: var(--text-dark);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 999px;
+  transition: background .2s, color .2s;
+}
+.photo-tile:hover .tile-btn {
+  background: var(--accent);
+  color: #ffffff;
+}
 
-        .section-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
+/* ZONA */
+.info-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  margin-top: 10px;
+}
+.info-image {
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 380px;
+  position: relative;
+  box-shadow: var(--shadow-card);
+}
+.info-image img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; cursor: pointer; }
+.info-card {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-dark);
+  border-radius: 20px;
+  padding: 44px 38px;
+  z-index: 2;
+  margin: 30px 0 30px -40px;
+  align-self: center;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+}
+.info-card h3 { font-size: 28px; font-weight: 900; letter-spacing: -.5px; margin-bottom: 12px; }
+.info-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 12px; }
 
-        .section-header span {
-            font-size: 0.7rem;
-            font-weight: 900;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            display: block;
-            margin-bottom: 10px;
-        }
+/* FORMULARIO */
+.form-card {
+  background: var(--slate-dark);
+  color: #fff;
+  border-radius: 22px;
+  padding: 38px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 34px;
+  align-items: center;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.14);
+}
+.form-card h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -.6px;
+  margin-bottom: 12px;
+}
+.form-card p { color: #b7c0ce; font-size: 14px; }
+.form-meta { margin-top: 18px; font-size: 13px; color: #fff; display: flex; flex-direction: column; gap: 4px; }
+.form-meta span b { color: var(--accent); }
+.form-grid { display: grid; gap: 12px; }
+.form-grid input, .form-grid select, .form-grid textarea {
+  width: 100%;
+  border: 1px solid #2d3340;
+  background: #20242e;
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 13.5px;
+  outline: 0;
+  transition: border-color .15s;
+}
+.form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus {
+  border-color: var(--accent);
+}
+.form-btn {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  font-weight: 800;
+  padding: 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13.5px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  transition: background .15s, transform .15s;
+}
+.form-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
 
-        .section-header h2 {
-            font-size: clamp(2rem, 5vw, 3.5rem);
-            font-weight: 900;
-            letter-spacing: -1px;
-            text-transform: uppercase;
-        }
+/* FOOTER */
+footer {
+  background: #0f1217;
+  color: #fff;
+  border-top: 1px solid #202633;
+  padding: 45px 0 24px;
+  margin-top: 40px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+  gap: 34px;
+  padding-bottom: 30px;
+}
+.footer-grid h5 {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: #fff;
+  border-bottom: 1px solid #283040;
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+}
+.footer-grid a, .footer-grid span {
+  display: block;
+  color: #9aa5b6;
+  font-size: 13px;
+  margin-bottom: 8px;
+  transition: .15s;
+}
+.footer-grid a:hover { color: var(--accent); padding-left: 3px; }
+.footer-bottom {
+  border-top: 1px solid #202633;
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #6a7485;
+}
 
-        .services-compact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
+/* BOTÓN FLOTANTE WHATSAPP */
+.wa-floating {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 300;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25d366;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  transition: transform .2s;
+}
+.wa-floating:hover { transform: scale(1.08); }
 
-        .service-box {
-            position: relative;
-            height: 500px;
-            overflow: hidden;
-            display: flex;
-            align-items: flex-end;
-            padding: 30px;
-            color: white;
-            text-decoration: none;
-            transition: var(--transition);
-        }
+/* BARRA FLOTANTE DE HERRAMIENTAS DEL EDITOR (NO SE EXPORTA) */
+#cmsBar {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  background: #0e1117;
+  border: 1px solid #2d3340;
+  border-radius: 999px;
+  padding: 8px 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.cms-item { display: flex; align-items: center; gap: 8px; }
+.cms-picker-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cms-picker-wrap input[type="color"] {
+  -webkit-appearance: none;
+  border: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  background: transparent;
+}
+.cms-picker-wrap input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.cms-picker-wrap input[type="color"]::-webkit-color-swatch { border-radius: 50%; border: 2px solid #fff; }
+.cms-btn {
+  background: #25d366;
+  color: #000;
+  border: 0;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform .15s;
+}
+.cms-btn:hover { transform: scale(1.04); }
+.cms-reset {
+  background: transparent;
+  color: #a0aec0;
+  border: 1px solid #333d4e;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 11px;
+  transition: color .2s;
+}
+.cms-reset:hover { color: #fff; border-color: #fff; }
 
-        .service-box img {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            object-fit: cover;
-            z-index: 1;
-            transition: var(--transition);
-        }
+/* MODAL CAMBIAR IMAGEN (NO SE EXPORTA) */
+#imgModalOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  z-index: 10001;
+  place-items: center;
+  padding: 20px;
+}
+#imgModalOverlay.show { display: grid; }
+.img-modal-box {
+  background: #161922;
+  border: 1px solid #2d3340;
+  border-radius: 20px;
+  width: min(92vw, 480px);
+  padding: 28px;
+  color: #fff;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+.img-modal-box h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+.img-modal-box p { font-size: 12.5px; color: #a0aec0; margin-bottom: 16px; }
+.img-modal-box input {
+  width: 100%;
+  background: #0d0f14;
+  border: 1px solid #2d3340;
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 13px;
+  outline: none;
+  margin-bottom: 14px;
+}
+.img-modal-box input:focus { border-color: var(--accent); }
+.img-modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.img-modal-save {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.img-modal-cancel {
+  background: transparent;
+  color: #cbd3df;
+  border: 1px solid #2d3340;
+  padding: 10px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+}
 
-        .service-box::after {
-            content: '';
-            position: absolute;
-            bottom: 0; left: 0; width: 100%; height: 70%;
-            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
-            z-index: 2;
-        }
+/* NOTIFICACIÓN TOAST (NO SE EXPORTA) */
+#toastNotice {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  background: #25d366;
+  color: #000;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  z-index: 10002;
+  transition: transform .3s ease;
+}
+#toastNotice.show { transform: translateX(-50%) translateY(0); }
 
-        .service-info {
-            position: relative;
-            z-index: 3;
-        }
+/* BORDES SUAVES EN MODO EDICIÓN AL POSAR EL MOUSE */
+[contenteditable="true"]:hover {
+  outline: 2px dashed rgba(240, 90, 16, 0.4);
+  outline-offset: 3px;
+}
 
-        .service-info h3 {
-            font-size: 1.8rem;
-            font-weight: 800;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            line-height: 1.1;
-        }
-
-        .service-info p {
-            font-size: 0.9rem;
-            opacity: 0.9;
-            font-weight: 300;
-        }
-
-        .service-box:hover img { transform: scale(1.05); }
-
-        /* CONTACTO */
-        .contact-section {
-            padding: 80px 5%;
-            background: #000;
-            color: white;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 60px;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .contact-grid h2 {
-            font-size: clamp(2.5rem, 6vw, 4rem);
-            font-weight: 900;
-            line-height: 1;
-            letter-spacing: -2px;
-            text-transform: uppercase;
-            margin-bottom: 30px;
-        }
-
-        .contact-info-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 30px;
-            margin-top: 40px;
-        }
-
-        .info-card {
-            border-left: 1px solid rgba(255,255,255,0.2);
-            padding-left: 15px;
-        }
-
-        .info-card h4 { font-size: 0.65rem; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; opacity: 0.5; }
-        .info-card p, .info-card a { color: #fff; text-decoration: none; font-weight: 600; font-size: 1rem; word-break: break-all; }
-
-        .contact-form-box {
-            background: rgba(255,255,255,0.05);
-            padding: 40px;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        /* WHATSAPP */
-        .wpp-fixed {
-            position: fixed;
-            bottom: 25px;
-            right: 25px;
-            background: var(--wpp-green);
-            color: white;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 2000;
-            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
-            transition: var(--transition);
-        }
-
-        /* RESPONSIVE ADJUSTMENTS */
-        @media (max-width: 768px) {
-            header { padding: 15px 5%; }
-            nav { display: none; } /* Oculta nav en móvil para limpieza */
-            .hero { height: 80vh; }
-            .service-box { height: 400px; }
-            .contact-form-box { padding: 30px 20px; }
-            .section-services { padding: 60px 5%; }
-        }
-
-        @media (max-width: 480px) {
-            .hero h1 { letter-spacing: -1px; }
-            .services-compact-grid { grid-template-columns: 1fr; }
-            .contact-info-list { grid-template-columns: 1fr; }
-        }
-    </style>
+@media(max-width: 1080px){
+  .tiles-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media(max-width: 991px){
+  .hero, .info-section, .form-card { grid-template-columns: 1fr; }
+  .slide-content { width: 100%; padding: 30px 20px 44px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .info-card { margin: -30px 16px 0; }
+  .info-image { min-height: 250px; }
+  .dropdown-menu { width: min(92vw, 500px); grid-template-columns: 1fr 1fr; }
+  #cmsBar { width: 94vw; flex-wrap: wrap; justify-content: center; border-radius: 16px; bottom: 10px; }
+}
+@media(max-width: 680px){
+  .nav-menu { display: none; }
+  .tiles-grid-4 { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 <body>
 
-    <header id="header">
-        <div class="logo">Pisos Madero</div>
-        <nav>
-            <a href="#servicios">SERVICIOS</a>
-            <a href="#contacto">CONTACTO</a>
-        </nav>
-    </header>
+<!-- FONDO ANIMADO BLANCO/PLATAS -->
+<div class="bg-canvas"><canvas id="lightMeshCanvas" width="1536" height="702"></canvas></div>
 
+<div id="app">
+  <!-- HEADER -->
+  <header>
+    <div class="wrap header-wrap">
+      <a href="#" class="logo">Pisos Madero</a>
+
+      <nav class="nav-menu">
+        <div class="dropdown-group">
+          <button class="nav-item" type="button">Servicios ▾</button>
+          <div class="dropdown-menu">
+            <div>
+              <h6>Pisos de Madera</h6>
+              <a href="#trabajos">Restauración de parquet</a>
+              <a href="#trabajos">Arreglos y reposición</a>
+              <a href="#trabajos">Pulido e hidrolaqueado</a>
+              <a href="#trabajos">Plastificado alto tránsito</a>
+            </div>
+            <div>
+              <h6>Pisos &amp; Revestimientos</h6>
+              <a href="#trabajos">Pisos vinílicos SPC</a>
+              <a href="#trabajos">Pulido de granito y mármol</a>
+              <a href="#trabajos">Paneles WPC pared</a>
+              <a href="#trabajos">Zócalos antihumedad</a>
+            </div>
+            <div>
+              <h6>Obras &amp; Reformas</h6>
+              <a href="#trabajos">Impermeabilización techos</a>
+              <a href="#trabajos">Membrana líquida</a>
+              <a href="#trabajos">Pintura integral</a>
+              <a href="#trabajos">Albañilería general</a>
+            </div>
+          </div>
+        </div>
+        <a class="nav-item" href="#trabajos">Nuestros Trabajos</a>
+        <a class="nav-item" href="#zona">Zona de Trabajo</a>
+        <a class="nav-item" href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- LINK INSTAGRAM CON ÍCONO -->
+        <a class="ig-btn" href="https://www.instagram.com/pisosmadero/" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+          <span>Instagram</span>
+        </a>
+        <span class="wa-link-text">11 7824 1929</span>
+        <a class="btn-accent" href="https://wa.me/541178241929?text=Hola!%20Tengo%20fotos%20y%20medidas%20de%20mi%20piso%20para%20cotizar" target="_blank" rel="noopener">
+          Cotizar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
     <!-- HERO -->
-    <section class="hero">
-        <div class="hero-content" data-aos="zoom-out">
-            <p>Especialistas en Pisos • Argentina</p>
-            <h1>Excelencia <br> en Madera.</h1>
-            <a href="https://wa.me/541178241929" class="btn-main">Hablar con un Experto</a>
-        </div>
-    </section>
-
-    <!-- SERVICIOS -->
-    <section id="servicios" class="section-services">
-        <div class="section-header" data-aos="fade-up">
-            <span>Portfolio de Soluciones</span>
-            <h2>Nuestra Especialidad</h2>
-        </div>
-
-        <div class="services-compact-grid">
-            <a href="https://wa.me/541178241929" class="service-box" data-aos="fade-up">
-                <img src="https://lh3.googleusercontent.com/d/1L8fYFVqMeNWZbtFW8L2WpjZD9X39Mm5l" alt="Madera">
-                <div class="service-info">
-                    <h3>Pisos de <br> Madera</h3>
-                    <p>Arreglos profundos, pulidos de precisión e hidrolaqueado de alta gama.</p>
-                </div>
-            </a>
-
-            <a href="https://wa.me/541178241929" class="service-box" data-aos="fade-up" data-aos-delay="100">
-                <img src="https://lh3.googleusercontent.com/d/1CIfgsEGSHiH7hGd7EANS6csuD0Wzvmmw" alt="Piedra">
-                <div class="service-info">
-                    <h3>Granito & <br> Mármol</h3>
-                    <p>Pulido y vitrificado premium. Brillo espejo garantizado en mosaicos y mármol.</p>
-                </div>
-            </a>
-
-            <a href="https://wa.me/541178241929" class="service-box" data-aos="fade-up" data-aos-delay="200">
-                <img src="https://lh3.googleusercontent.com/d/1nw5Eyj9HlwCw1-F0EvRFsh8479UvFUZP" alt="SPC">
-                <div class="service-info">
-                    <h3>Pisos SPC <br> Sistema Click</h3>
-                    <p>100% antihumedad. Renovamos su espacio en el día sin entrar en obra.</p>
-                </div>
-            </a>
-        </div>
-    </section>
-
-    <!-- AREA DE COBERTURA -->
-    <section style="padding: 60px 5%; background: var(--bg-soft); text-align: center;">
-        <div data-aos="fade-up">
-            <h3 style="font-size: clamp(1.2rem, 4vw, 1.8rem); font-weight: 800; text-transform: uppercase;">Servicio en CABA y Zona Sur</h3>
-            <p style="color: #888; margin-top: 10px; font-size: 0.9rem;">Presupuestos a domicilio sin cargo.</p>
-        </div>
-    </section>
-
-    <!-- CONTACTO -->
-    <section id="contacto" class="contact-section">
-        <div class="contact-grid">
-            <div data-aos="fade-right">
-                <h2>Transforme <br> su espacio.</h2>
-                <div class="contact-info-list">
-                    <div class="info-card">
-                        <i data-lucide="phone" size="18"></i>
-                        <h4>WhatsApp</h4>
-                        <a href="https://wa.me/541178241929">11 7824 1929</a>
-                    </div>
-                    <div class="info-card">
-                        <i data-lucide="instagram" size="18"></i>
-                        <h4>Instagram</h4>
-                        <a href="https://instagram.com/pisosmadero">@pisosmadero</a>
-                    </div>
-                    <div class="info-card">
-                        <i data-lucide="mail" size="18"></i>
-                        <h4>Email</h4>
-                        <p>pisosmaderos@gmail.com</p>
-                    </div>
-                </div>
+    <div class="hero">
+      <div class="hero-slider-card" id="mainSlider">
+        <!-- Slide 1 -->
+        <div class="slide-item">
+          <img src="https://lh3.googleusercontent.com/d/1RfrvAr6brNypV1fdGkb9-RP3APw1uh3v" alt="Restauración de pisos de madera y parquet">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <span class="badge-tag">&nbsp;Especialidad Principal • CABA y Zona Sur</span>
+            <h1>Restauración de Parquet y Madera<small>Reparaciones, pulidos sin polvo, plastificados e hidrolaqueados</small></h1>
+            <p>Recuperamos tablas flojas, rajaduras y desgaste de años. Tratamiento artesanal con maquinaria de aspiración continua y selladores premium.</p>
+            <div class="chip-row">
+              <span class="chip-pill solid">Cotización en el día</span>
+              <span class="chip-pill">Mandanos fotos por WhatsApp</span>
+              <span class="chip-pill">Sin compromiso</span>
             </div>
-            <div class="contact-form-box" data-aos="fade-left">
-                <h3 style="margin-bottom: 15px; font-weight: 900; font-size: 1.3rem; text-transform: uppercase;">Cotización Inmediata</h3>
-                <p style="margin-bottom: 25px; opacity: 0.7; font-size: 0.9rem;">Reciba una propuesta detallada en menos de 24hs.</p>
-                <a href="https://wa.me/541178241929" class="btn-main" style="display: block; text-align: center; width: 100%;">Contactar Ahora</a>
-            </div>
+            <a class="btn-accent" href="https://wa.me/541178241929?text=Hola!%20Quiero%20mandarles%20fotos%20de%20mi%20piso%20de%20madera%20para%20cotizar" target="_blank" rel="noopener">Cotizar madera con fotos</a>
+          </div>
         </div>
+
+        <!-- Slide 2 -->
+        <div class="slide-item active">
+          <img src="https://lh3.googleusercontent.com/d/1cWWyltm6NJlXnj0ml-DryP7Re4yzBGt7" alt="Pisos SPC sistema click">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <span class="badge-tag">Pisos Vinílicos SPC</span>
+            <h1>Renovación en el día<small>Sistema Click sin entrar en obra</small></h1>
+            <p>100% antihumedad. Se coloca sobre tu piso actual sin romper nada. Ideal para renovar sin polvo ni escombros.</p>
+            <div class="chip-row">
+              <span class="chip-pill solid">100% Antihumedad</span>
+              <span class="chip-pill">Instalación rápida</span>
+            </div>
+            <a class="btn-accent" href="https://wa.me/541178241929?text=Hola!%20Quiero%20cotizar%20pisos%20SPC" target="_blank" rel="noopener">Consultar por SPC</a>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide-item">
+          <img src="https://lh3.googleusercontent.com/d/1dElnObc8P9b93rw64wvnpUws6AH9Ib6q" alt="Granito y mármol pulido">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <span class="badge-tag">Granito &amp; Mármol</span>
+            <h1>Pulido y Vitrificado<small>Efecto espejo en mosaicos antiguos</small></h1>
+            <p>Devolvemos el brillo natural a pisos de piedra desgastados con sellado antimanchas duradero.</p>
+            <div class="chip-row">
+              <span class="chip-pill">Pulido a piedra</span>
+              <span class="chip-pill solid">Vitrificado</span>
+            </div>
+            <a class="btn-accent" href="https://wa.me/541178241929?text=Hola!%20Quiero%20consultar%20por%20pulido%20de%20granito" target="_blank" rel="noopener">Consultar por piedra</a>
+          </div>
+        </div>
+
+        <button class="slider-arrow prev" aria-label="Anterior">‹</button>
+        <button class="slider-arrow next" aria-label="Siguiente">›</button>
+        <div class="slider-dots">
+          <button class="" aria-label="Slide 1"></button>
+          <button aria-label="Slide 2" class="active"></button>
+          <button aria-label="Slide 3" class=""></button>
+        </div>
+      </div>
+
+      <!-- TARJETA LATERAL -->
+      <a class="hero-side-card" href="https://wa.me/541178241929?text=Hola!%20Quiero%20enviarles%20fotos%20de%20mi%20piso%20para%20presupuesto" target="_blank" rel="noopener">
+        <img src="https://lh3.googleusercontent.com/d/1L8fYFVqMeNWZbtFW8L2WpjZD9X39Mm5l" alt="Pisos de madera">
+        <div class="side-top">
+          <span class="side-pill">Cotización Online</span>
+          <span style="font-size: 12px; font-weight: 800; color: #fff;">Respuesta 24 hs</span>
+        </div>
+        <div class="side-bottom">
+          <h3>Presupuesto<br>por WhatsApp</h3>
+          <p>Mandanos una foto del piso y los m² aproximados. Te pasamos el valor exacto en el día sin compromiso.</p>
+          <span class="side-cta">Enviar fotos y cotizar</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- NUESTROS TRABAJOS (FILAS DE 4) -->
+    <section id="trabajos">
+      <div class="section-header">
+        <h2>Nuestros Trabajos</h2>
+        <p>Restauración artesanal de maderas, colocación de nuevos materiales y obras integrales.</p>
+      </div>
+
+      <div class="tiles-grid-4">
+        <!-- 1. MADERA -->
+        <div class="photo-tile">
+          <img src="https://lh3.googleusercontent.com/d/14jvfOmd9qu5b1kLzIrNwb8_ljSzYBDRY" alt="Parquet pulido e hidrolaqueado">
+          <div class="tile-content">
+            <span class="tile-tag">Servicio Principal</span>
+            <h3>Parquet &amp; Madera</h3>
+            <p>Arreglos de tablas, pulido con aspiración, hidrolaqueado y plastificado.</p>
+            <a class="tile-btn" href="https://wa.me/541178241929?text=Hola!%20Quiero%20cotizar%20restauracion%20de%20parquet%20y%20madera" target="_blank">Consultar</a>
+          </div>
+        </div>
+
+        <!-- 2. SPC -->
+        <div class="photo-tile">
+          <img src="https://lh3.googleusercontent.com/d/1hYCCIh3TfTrftd2npZI0HmhAoaJadOQo" alt="Pisos vinílicos SPC">
+          <div class="tile-content">
+            <span class="tile-tag">Sin Obra</span>
+            <h3>Pisos SPC Click</h3>
+            <p>100% antihumedad. Se coloca sobre tu piso en el día sin romper nada.</p>
+            <a class="tile-btn" href="https://wa.me/541178241929?text=Hola!%20Quiero%20cotizar%20pisos%20SPC" target="_blank">Consultar</a>
+          </div>
+        </div>
+
+        <!-- 3. GRANITO -->
+        <div class="photo-tile">
+          <img src="https://lh3.googleusercontent.com/d/1V4GzAX2c5wdQIU6qe96cJSfv8dN6YtxR" alt="Granito vitrificado">
+          <div class="tile-content">
+            <span class="tile-tag">Piedra &amp; Mosaicos</span>
+            <h3>Granito y Mármol</h3>
+            <p>Pulido a piedra y vitrificado. Brillo espejo y protección antimanchas.</p>
+            <a class="tile-btn" href="https://wa.me/541178241929?text=Hola!%20Quiero%20cotizar%20granito%20y%20marmol" target="_blank">Consultar</a>
+          </div>
+        </div>
+
+        <!-- 4. TECHOS -->
+        <div class="photo-tile">
+          <img src="https://lh3.googleusercontent.com/d/1lpOiWI3DAu01Doiroco_BYOhCZOjPGle" alt="Impermeabilización de techos">
+          <div class="tile-content">
+            <span class="tile-tag">Aislación</span>
+            <h3>Techos &amp; Membrana</h3>
+            <p>Impermeabilización líquida fibrada, sellado de fisuras y filtraciones.</p>
+            <a class="tile-btn" href="https://wa.me/541178241929?text=Hola!%20Quiero%20cotizar%20impermeabilizacion%20de%20techos" target="_blank">Consultar</a>
+          </div>
+        </div>
+
+        <!-- 5. WPC -->
+        <div class="photo-tile">
+          <img src="https://lh3.googleusercontent.com/d/1E6Gyytgd8bAWxjv9Sgq0cqPJ42PKLFSh" alt="Paneles WPC listonados">
+          <div class="tile-content">
+            <span class="tile-tag">Revestimientos</span>
+            <h3>Paneles WPC</h3>
+            <p>Muros listonados símil madera para frentes e interiores de diseño.</p>
+            <a class="tile-btn" href="https://wa.me/541178241929?text=Hola!%20Quiero%20cotizar%20paneles%20WPC" target="_blank">Consultar</a>
+          </div>
+        </div>
+
+        <!-- 6. PINTURA -->
+        <div class="photo-tile">
+          <img src="https://lh3.googleusercontent.com/d/1KzXHuJ5PdBIbi0Ta_aNv1zIeb6CKUe5o" alt="Pintura integral">
+          <div class="tile-content">
+            <span class="tile-tag">Terminaciones</span>
+            <h3>Pintura Integral</h3>
+            <p>Látex interior, exterior, cielorrasos y esmaltes con lijado prolijo.</p>
+            <a class="tile-btn" href="https://wa.me/541178241929?text=Hola!%20Quiero%20cotizar%20trabajos%20de%20pintura" target="_blank">Consultar</a>
+          </div>
+        </div>
+
+        <!-- 7. ZÓCALOS -->
+        <div class="photo-tile">
+          <img src="https://lh3.googleusercontent.com/d/1scoI1_tfDg4qRQhX-OdcLOpkSam2RLbE" alt="Zócalos plásticos">
+          <div class="tile-content">
+            <span class="tile-tag">Detalles</span>
+            <h3>Zócalos Plásticos</h3>
+            <p>Colocación de EPS/PVC lavables que no se pudren con la humedad.</p>
+            <a class="tile-btn" href="https://wa.me/541178241929?text=Hola!%20Quiero%20cotizar%20colocacion%20de%20zocalos" target="_blank">Consultar</a>
+          </div>
+        </div>
+
+        <!-- 8. ALBAÑILERÍA -->
+        <div class="photo-tile">
+          <img src="https://lh3.googleusercontent.com/d/11GhP95zDsf21NPkdIXelDbh_e-EODki1" alt="Albañilería y nivelación">
+          <div class="tile-content">
+            <span class="tile-tag">Estructura</span>
+            <h3>Albañilería</h3>
+            <p>Carpetas cementicias niveladoras, revoques y pequeñas reformas.</p>
+            <a class="tile-btn" href="https://wa.me/541178241929?text=Hola!%20Quiero%20cotizar%20albanileria" target="_blank">Consultar</a>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer style="padding: 40px 5%; background: #000; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
-        <div class="logo" style="color: #fff; font-size: 1rem;">Pisos Madero</div>
-        <div style="font-size: 0.6rem; color: rgba(255,255,255,0.4); letter-spacing: 1px;">© 2025 PREMIUM FLOORING</div>
-    </footer>
+    <!-- ZONA -->
+    <section id="zona">
+      <div class="info-section">
+        <div class="info-image">
+          <img src="https://lh3.googleusercontent.com/d/1Prfx8t_YBhbjlAZv8Ved2PtL3kkCDUZP" alt="Piso terminado">
+        </div>
+        <div class="info-card">
+          <h3>Servicio en CABA y Zona Sur</h3>
+          <p><div><div></div><div><p>Realizamos trabajos en casas, departamentos y locales comerciales en toda la Ciudad Autónoma de Buenos Aires (CABA) y Zona Sur del Gran Buenos Aires.</p></div></div><div></div></p>
+          <p>Escribinos por WhatsApp, pasanos la zona de tu propiedad y te orientamos enseguida con los valores y fechas disponibles.</p>
+          <a class="btn-accent" href="https://wa.me/541178241929" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        </div>
+      </div>
+    </section>
 
-    <!-- WHATSAPP FLOAT -->
-    <a href="https://wa.me/541178241929" class="wpp-fixed" target="_blank">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.94 3.659 1.437 5.63 1.438h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-    </a>
+    <!-- FORMULARIO -->
+    <section id="contacto">
+      <div class="form-card">
+        <div>
+          <h2>Cotizá tu trabajo<br>al instante</h2>
+          <p>Completá estos datos y te abrimos un chat de WhatsApp listo para que nos adjuntes las fotos de tu espacio.</p>
+          <div class="form-meta">
+            <span>WhatsApp directo: <b>11 7824 1929</b></span>
+            <span>Correo: <b>pisosmaderos@gmail.com</b></span>
+            <span>Instagram: <b>@pisosmadero</b></span>
+          </div>
+        </div>
 
-    <!-- Scripts -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        lucide.createIcons();
-        AOS.init({ duration: 1000, once: true, disable: 'mobile' });
+        <form class="form-grid" id="contactForm">
+          <input type="text" name="name" placeholder="Tu nombre" required="" aria-label="Nombre">
+          <select name="service" aria-label="Servicio">
+            <option>Pisos de madera (Parquet / Pulido / Hidrolaqueado)</option>
+            <option>Pisos SPC click (Colocación)</option>
+            <option>Granito y mármol (Pulido y vitrificado)</option>
+            <option>Techos / Impermeabilización</option>
+            <option>Paneles WPC o Zócalos</option>
+            <option>Pintura o Albañilería</option>
+          </select>
+          <textarea name="msg" rows="3" placeholder="Contanos localidad y metros aproximados para cotizarte" aria-label="Mensaje"></textarea>
+          <button class="form-btn" type="submit">Enviar datos y fotos por WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
 
-        window.addEventListener('scroll', () => {
-            const header = document.getElementById('header');
-            if (window.scrollY > 50) {
-                header.style.padding = '10px 5%';
-                header.style.background = 'rgba(255, 255, 255, 0.95)';
-            } else {
-                header.style.padding = '20px 5%';
-                header.style.background = 'rgba(255, 255, 255, 0.85)';
-            }
-        });
-    </script>
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="logo" style="margin-bottom: 12px; display:inline-block; color:#fff;">Pisos Madero</a>
+          <span>Especialistas en restauración de parquet, pisos SPC, granito y reformas integrales.</span>
+          <span>CABA y Zona Sur.</span>
+        </div>
+        <div>
+          <h5>Pisos</h5>
+          <a href="#trabajos">Parquet y madera</a>
+          <a href="#trabajos">Pisos vinílicos SPC</a>
+          <a href="#trabajos">Granito y mármol</a>
+        </div>
+        <div>
+          <h5>Obras</h5>
+          <a href="#trabajos">Techos &amp; Membrana</a>
+          <a href="#trabajos">Paneles WPC</a>
+          <a href="#trabajos">Pintura &amp; Albañilería</a>
+        </div>
+        <div>
+          <h5>Contacto</h5>
+          <a href="https://wa.me/541178241929" target="_blank" rel="noopener">WhatsApp: 11 7824 1929</a>
+          <a href="https://www.instagram.com/pisosmadero/" target="_blank" rel="noopener">@pisosmadero</a>
+          <a href="mailto:pisosmaderos@gmail.com">pisosmaderos@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Pisos Madero. Todos los derechos reservados.</span>
+        <span>CABA y Zona Sur</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- BOTÓN FLOTANTE WHATSAPP -->
+<a class="wa-floating" href="https://wa.me/541178241929?text=Hola!%20Quiero%20consultar%20por%20un%20presupuesto" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.78a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.83 9.83 0 0 1 6.99 2.9 9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.34-1.66a11.9 11.9 0 0 0 5.63 1.44h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41"></path></svg>
+</a>
+
+<script>
+(function(){
+  // SLIDER HERO
+  var slides = document.querySelectorAll('#mainSlider .slide-item');
+  var dots = document.querySelectorAll('#mainSlider .slider-dots button');
+  var current = 0;
+  var timer;
+
+  function showSlide(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach(function(s, k){ s.classList.toggle('active', k === current); });
+    dots.forEach(function(d, k){ d.classList.toggle('active', k === current); });
+  }
+
+  function startAuto() {
+    clearInterval(timer);
+    timer = setInterval(function(){ showSlide(current + 1); }, 6000);
+  }
+
+  document.querySelector('#mainSlider .prev').onclick = function(){ showSlide(current - 1); startAuto(); };
+  document.querySelector('#mainSlider .next').onclick = function(){ showSlide(current + 1); startAuto(); };
+  dots.forEach(function(dot, idx){
+    dot.onclick = function(){ showSlide(idx); startAuto(); };
+  });
+  startAuto();
+
+  // FORMULARIO WHATSAPP
+  var waBase = 'https://wa.me/541178241929?text=';
+  document.getElementById('contactForm').onsubmit = function(e){
+    e.preventDefault();
+    var form = this;
+    var name = form.name.value.trim();
+    var service = form.service.value;
+    var details = form.msg.value.trim();
+    var msg = 'Hola! Soy ' + name + '. Quiero cotizar: ' + service + '.' + 
+              (details ? ' Detalle / Zona: ' + details : '') + 
+              '. Te paso las fotos a continuación:';
+    window.open(waBase + encodeURIComponent(msg), '_blank');
+  };
+
+  // FONDO ANIMADO SUTIL BLANCO Y GRIS PLATINO
+  var canvas = document.getElementById('lightMeshCanvas');
+  var ctx = canvas.getContext('2d');
+  var w, h;
+
+  function resize(){
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  var orbs = [
+    { x: 0.20, y: 0.25, r: 650, vx: 0.00045, vy: 0.00035, color: 'rgba(216, 225, 238, 0.75)' },
+    { x: 0.80, y: 0.35, r: 700, vx: -0.00035, vy: 0.00045, color: 'rgba(228, 233, 242, 0.85)' },
+    { x: 0.45, y: 0.85, r: 750, vx: 0.00030, vy: -0.00035, color: 'rgba(210, 220, 235, 0.70)' }
+  ];
+
+  function drawLightMesh(time){
+    ctx.fillStyle = '#f5f7fa';
+    ctx.fillRect(0, 0, w, h);
+
+    orbs.forEach(function(orb, i){
+      var posX = (Math.sin(time * orb.vx + i) * 0.25 + orb.x) * w;
+      var posY = (Math.cos(time * orb.vy + i) * 0.25 + orb.y) * h;
+
+      var grad = ctx.createRadialGradient(posX, posY, 0, posX, posY, orb.r);
+      grad.addColorStop(0, orb.color);
+      grad.addColorStop(1, 'rgba(245, 247, 250, 0)');
+
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+    });
+
+    requestAnimationFrame(drawLightMesh);
+  }
+  requestAnimationFrame(drawLightMesh);
+})();
+</script>
+
 </body>
 </html>
