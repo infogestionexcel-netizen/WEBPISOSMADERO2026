@@ -16,7 +16,7 @@
   --text-muted: #647082;
   /* COLORES EDITABLES */
   --accent: #f05a10;
-  --accent-hover: #f05a10;
+  --accent-hover: #d84e0b;
   --header-bg: #12151c;
   --border-subtle: #e2e6ec;
   --slate-dark: #12151c;
@@ -65,6 +65,7 @@ header {
   letter-spacing: -0.5px;
   color: #ffffff;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 .nav-menu { display: flex; align-items: center; gap: 4px; }
 .nav-item {
@@ -120,7 +121,7 @@ header {
 .dropdown-menu a:hover { color: var(--accent); font-weight: 700; transform: translateX(3px); }
 
 .header-actions { display: flex; align-items: center; gap: 14px; margin-left: auto; }
-.wa-link-text { color: #cbd3df; font-size: 13px; font-weight: 700; }
+.wa-link-text { color: #cbd3df; font-size: 13px; font-weight: 700; white-space: nowrap; }
 
 /* INSTAGRAM ICON LINK */
 .ig-btn {
@@ -135,6 +136,7 @@ header {
   font-size: 12px;
   font-weight: 700;
   transition: all .2s;
+  white-space: nowrap;
 }
 .ig-btn:hover { background: #E1306C; border-color: #E1306C; color: #fff; }
 
@@ -149,11 +151,86 @@ header {
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   border: 0;
   cursor: pointer;
   transition: background .15s, transform .15s;
+  white-space: nowrap;
 }
 .btn-accent:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+/* BOTON HAMBURGUESA MOVIL */
+.mobile-toggle {
+  display: none;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  padding: 6px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+.mobile-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+.mobile-toggle.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.mobile-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+.mobile-toggle.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* MENU DESPLEGABLE MOVIL */
+.mobile-menu-drawer {
+  display: none;
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 100%;
+  height: calc(100vh - 60px);
+  background: #11141c;
+  padding: 24px 20px;
+  overflow-y: auto;
+  z-index: 999;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.mobile-menu-drawer.open {
+  display: flex;
+}
+.mobile-menu-drawer a {
+  color: #cbd3df;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.mobile-menu-drawer a:hover { color: var(--accent); }
+.mobile-menu-sublinks {
+  display: flex;
+  flex-direction: column;
+  padding-left: 14px;
+  gap: 8px;
+  margin-top: -6px;
+  margin-bottom: 8px;
+}
+.mobile-menu-sublinks a {
+  font-size: 13.5px;
+  color: #8f9ba8;
+  font-weight: 500;
+  border-bottom: none;
+  padding: 4px 0;
+}
 
 /* HERO */
 .hero {
@@ -222,17 +299,18 @@ header {
   border-radius: 999px;
 }
 .slide-content h1 {
-  font-size: clamp(2rem, 3.8vw, 2.6rem);
+  font-size: clamp(1.8rem, 3.8vw, 2.6rem);
   font-weight: 900;
-  line-height: 1.05;
+  line-height: 1.1;
   letter-spacing: -.6px;
 }
 .slide-content h1 small {
   display: block;
   color: #cbd3df;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 600;
   margin-top: 6px;
+  line-height: 1.25;
 }
 .slide-content p { font-size: 13.5px; color: #b7c0ce; max-width: 440px; }
 
@@ -373,7 +451,7 @@ section { padding: 42px 0; }
 }
 .section-header p { color: var(--text-muted); font-size: 14.5px; margin-top: 4px; }
 
-/* GALERÍA 4 COLUMNAS (2 FILAS DE 4 = 8 TRABAJOS) */
+/* GALERÍA 4 COLUMNAS */
 .tiles-grid-4 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -598,163 +676,132 @@ footer {
 }
 .wa-floating:hover { transform: scale(1.08); }
 
-/* BARRA FLOTANTE DE HERRAMIENTAS DEL EDITOR (NO SE EXPORTA) */
-#cmsBar {
-  position: fixed;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10000;
-  background: #0e1117;
-  border: 1px solid #2d3340;
-  border-radius: 999px;
-  padding: 8px 18px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
-  color: #fff;
-  font-size: 12.5px;
-  font-weight: 600;
-}
-.cms-item { display: flex; align-items: center; gap: 8px; }
-.cms-picker-wrap {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.cms-picker-wrap input[type="color"] {
-  -webkit-appearance: none;
-  border: 0;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  cursor: pointer;
-  background: transparent;
-}
-.cms-picker-wrap input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
-.cms-picker-wrap input[type="color"]::-webkit-color-swatch { border-radius: 50%; border: 2px solid #fff; }
-.cms-btn {
-  background: #25d366;
-  color: #000;
-  border: 0;
-  padding: 8px 18px;
-  border-radius: 999px;
-  font-weight: 800;
-  font-size: 12px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: transform .15s;
-}
-.cms-btn:hover { transform: scale(1.04); }
-.cms-reset {
-  background: transparent;
-  color: #a0aec0;
-  border: 1px solid #333d4e;
-  padding: 6px 14px;
-  border-radius: 999px;
-  cursor: pointer;
-  font-size: 11px;
-  transition: color .2s;
-}
-.cms-reset:hover { color: #fff; border-color: #fff; }
-
-/* MODAL CAMBIAR IMAGEN (NO SE EXPORTA) */
-#imgModalOverlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(8px);
-  z-index: 10001;
-  place-items: center;
-  padding: 20px;
-}
-#imgModalOverlay.show { display: grid; }
-.img-modal-box {
-  background: #161922;
-  border: 1px solid #2d3340;
-  border-radius: 20px;
-  width: min(92vw, 480px);
-  padding: 28px;
-  color: #fff;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-}
-.img-modal-box h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
-.img-modal-box p { font-size: 12.5px; color: #a0aec0; margin-bottom: 16px; }
-.img-modal-box input {
-  width: 100%;
-  background: #0d0f14;
-  border: 1px solid #2d3340;
-  padding: 12px 14px;
-  border-radius: 10px;
-  color: #fff;
-  font-size: 13px;
-  outline: none;
-  margin-bottom: 14px;
-}
-.img-modal-box input:focus { border-color: var(--accent); }
-.img-modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
-.img-modal-save {
-  background: var(--accent);
-  color: #fff;
-  border: 0;
-  padding: 10px 20px;
-  border-radius: 999px;
-  font-weight: 800;
-  cursor: pointer;
-}
-.img-modal-cancel {
-  background: transparent;
-  color: #cbd3df;
-  border: 1px solid #2d3340;
-  padding: 10px 18px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-/* NOTIFICACIÓN TOAST (NO SE EXPORTA) */
-#toastNotice {
-  position: fixed;
-  top: 24px;
-  left: 50%;
-  transform: translateX(-50%) translateY(-100px);
-  background: #25d366;
-  color: #000;
-  font-weight: 800;
-  font-size: 13px;
-  padding: 12px 24px;
-  border-radius: 999px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-  z-index: 10002;
-  transition: transform .3s ease;
-}
-#toastNotice.show { transform: translateX(-50%) translateY(0); }
-
-/* BORDES SUAVES EN MODO EDICIÓN AL POSAR EL MOUSE */
-[contenteditable="true"]:hover {
-  outline: 2px dashed rgba(240, 90, 16, 0.4);
-  outline-offset: 3px;
-}
-
-@media(max-width: 1080px){
+/* ===================================================
+   OPTIMIZACIONES ESPECÍFICAS RESPONSIVE / MÓVILES
+=================================================== */
+@media (max-width: 1080px) {
   .tiles-grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
 }
-@media(max-width: 991px){
-  .hero, .info-section, .form-card { grid-template-columns: 1fr; }
-  .slide-content { width: 100%; padding: 30px 20px 44px; }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-  .info-card { margin: -30px 16px 0; }
-  .info-image { min-height: 250px; }
-  .dropdown-menu { width: min(92vw, 500px); grid-template-columns: 1fr 1fr; }
-  #cmsBar { width: 94vw; flex-wrap: wrap; justify-content: center; border-radius: 16px; bottom: 10px; }
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-top: 16px;
+  }
+  .hero-slider-card {
+    min-height: 480px;
+  }
+  .hero-side-card {
+    min-height: 300px;
+  }
+  .info-section {
+    grid-template-columns: 1fr;
+  }
+  .info-card {
+    margin: -24px 0 0 0;
+    padding: 30px 24px;
+  }
+  .info-image {
+    min-height: 260px;
+  }
+  .form-card {
+    grid-template-columns: 1fr;
+    padding: 28px 22px;
+    gap: 24px;
+  }
 }
-@media(max-width: 680px){
-  .nav-menu { display: none; }
-  .tiles-grid-4 { grid-template-columns: 1fr; }
-  .footer-grid { grid-template-columns: 1fr; }
+
+@media (max-width: 820px) {
+  /* Barra de Navegación */
+  .nav-menu, .wa-link-text { display: none; }
+  .mobile-toggle { display: flex; }
+  
+  .header-wrap {
+    padding: 10px 0;
+  }
+  .header-actions {
+    gap: 8px;
+  }
+  .header-actions .btn-accent {
+    padding: 8px 14px;
+    font-size: 11.5px;
+  }
+  .ig-btn span {
+    display: none;
+  }
+  .ig-btn {
+    padding: 8px;
+    border-radius: 50%;
+  }
+
+  /* Sliders en Móvil */
+  .slide-overlay {
+    background: linear-gradient(180deg, rgba(16,19,26,0.92) 0%, rgba(16,19,26,0.85) 60%, rgba(16,19,26,0.6) 100%);
+  }
+  .slide-content {
+    width: 100%;
+    padding: 30px 18px 45px 18px;
+    gap: 12px;
+  }
+  .slide-content h1 {
+    font-size: 1.7rem;
+  }
+  .slide-content h1 small {
+    font-size: 14.5px;
+  }
+  .slide-content p {
+    font-size: 13px;
+  }
+  .chip-pill {
+    font-size: 10.5px;
+    padding: 4px 10px;
+  }
+  .slider-arrow {
+    display: none; /* Mejor experiencia touch con dots */
+  }
+}
+
+@media (max-width: 580px) {
+  .tiles-grid-4 {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .photo-tile {
+    height: 340px;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+  .section-header h2 {
+    font-size: 1.55rem;
+  }
+  .info-card h3 {
+    font-size: 22px;
+  }
+  .hero-side-card h3 {
+    font-size: 22px;
+  }
+  .hero-slider-card {
+    min-height: 440px;
+  }
+  .wa-floating {
+    width: 50px;
+    height: 50px;
+    right: 15px;
+    bottom: 15px;
+  }
+  .wa-floating svg {
+    width: 26px;
+    height: 26px;
+  }
 }
 </style>
 </head>
@@ -769,6 +816,7 @@ footer {
     <div class="wrap header-wrap">
       <a href="#" class="logo">Pisos Madero</a>
 
+      <!-- MENU DESKTOP -->
       <nav class="nav-menu">
         <div class="dropdown-group">
           <button class="nav-item" type="button">Servicios ▾</button>
@@ -803,17 +851,39 @@ footer {
 
       <div class="header-actions">
         <!-- LINK INSTAGRAM CON ÍCONO -->
-        <a class="ig-btn" href="https://www.instagram.com/pisosmadero/" target="_blank" rel="noopener">
+        <a class="ig-btn" href="https://www.instagram.com/pisosmadero/" target="_blank" rel="noopener" aria-label="Instagram">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
           <span>Instagram</span>
         </a>
         <span class="wa-link-text">11 7824 1929</span>
         <a class="btn-accent" href="https://wa.me/541178241929?text=Hola!%20Tengo%20fotos%20y%20medidas%20de%20mi%20piso%20para%20cotizar" target="_blank" rel="noopener">
-          Cotizar por WhatsApp
+          Cotizar
         </a>
+
+        <!-- BOTON HAMBURGUESA -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir Menú">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
     </div>
   </header>
+
+  <!-- DRAWER MOVIL -->
+  <div class="mobile-menu-drawer" id="mobileDrawer">
+    <a href="#trabajos" class="mobile-nav-link">Nuestros Trabajos</a>
+    <div class="mobile-menu-sublinks">
+      <a href="#trabajos" class="mobile-nav-link">• Restauración de Parquet</a>
+      <a href="#trabajos" class="mobile-nav-link">• Pisos Vinílicos SPC</a>
+      <a href="#trabajos" class="mobile-nav-link">• Granito &amp; Mármol</a>
+      <a href="#trabajos" class="mobile-nav-link">• Techos &amp; Membrana</a>
+      <a href="#trabajos" class="mobile-nav-link">• Pintura &amp; Albañilería</a>
+    </div>
+    <a href="#zona" class="mobile-nav-link">Zona de Trabajo</a>
+    <a href="#contacto" class="mobile-nav-link">Contacto</a>
+    <a href="https://wa.me/541178241929" target="_blank" style="color:var(--accent);">WhatsApp Directo: 11 7824 1929</a>
+  </div>
 
   <main class="wrap">
     <!-- HERO -->
@@ -824,13 +894,12 @@ footer {
           <img src="https://lh3.googleusercontent.com/d/1RfrvAr6brNypV1fdGkb9-RP3APw1uh3v" alt="Restauración de pisos de madera y parquet">
           <div class="slide-overlay"></div>
           <div class="slide-content">
-            <span class="badge-tag">&nbsp;Especialidad Principal • CABA y Zona Sur</span>
-            <h1>Restauración de Parquet y Madera<small>Reparaciones, pulidos sin polvo, plastificados e hidrolaqueados</small></h1>
-            <p>Recuperamos tablas flojas, rajaduras y desgaste de años. Tratamiento artesanal con maquinaria de aspiración continua y selladores premium.</p>
+            <span class="badge-tag">Especialidad Principal</span>
+            <h1>Restauración de Parquet<small>Reparaciones, pulidos sin polvo e hidrolaqueados</small></h1>
+            <p>Recuperamos tablas flojas, rajaduras y desgaste de años con selladores premium.</p>
             <div class="chip-row">
               <span class="chip-pill solid">Cotización en el día</span>
-              <span class="chip-pill">Mandanos fotos por WhatsApp</span>
-              <span class="chip-pill">Sin compromiso</span>
+              <span class="chip-pill">Fotos por WhatsApp</span>
             </div>
             <a class="btn-accent" href="https://wa.me/541178241929?text=Hola!%20Quiero%20mandarles%20fotos%20de%20mi%20piso%20de%20madera%20para%20cotizar" target="_blank" rel="noopener">Cotizar madera con fotos</a>
           </div>
@@ -843,7 +912,7 @@ footer {
           <div class="slide-content">
             <span class="badge-tag">Pisos Vinílicos SPC</span>
             <h1>Renovación en el día<small>Sistema Click sin entrar en obra</small></h1>
-            <p>100% antihumedad. Se coloca sobre tu piso actual sin romper nada. Ideal para renovar sin polvo ni escombros.</p>
+            <p>100% antihumedad. Se coloca sobre tu piso actual sin romper nada ni generar polvo.</p>
             <div class="chip-row">
               <span class="chip-pill solid">100% Antihumedad</span>
               <span class="chip-pill">Instalación rápida</span>
@@ -859,7 +928,7 @@ footer {
           <div class="slide-content">
             <span class="badge-tag">Granito &amp; Mármol</span>
             <h1>Pulido y Vitrificado<small>Efecto espejo en mosaicos antiguos</small></h1>
-            <p>Devolvemos el brillo natural a pisos de piedra desgastados con sellado antimanchas duradero.</p>
+            <p>Devolvemos el brillo natural a pisos de piedra desgastados con sellado antimanchas.</p>
             <div class="chip-row">
               <span class="chip-pill">Pulido a piedra</span>
               <span class="chip-pill solid">Vitrificado</span>
@@ -886,7 +955,7 @@ footer {
         </div>
         <div class="side-bottom">
           <h3>Presupuesto<br>por WhatsApp</h3>
-          <p>Mandanos una foto del piso y los m² aproximados. Te pasamos el valor exacto en el día sin compromiso.</p>
+          <p>Mandanos una foto del piso y los m² aproximados. Te pasamos el valor en el día.</p>
           <span class="side-cta">Enviar fotos y cotizar</span>
         </div>
       </a>
@@ -998,7 +1067,7 @@ footer {
         </div>
         <div class="info-card">
           <h3>Servicio en CABA y Zona Sur</h3>
-          <p><div><div></div><div><p>Realizamos trabajos en casas, departamentos y locales comerciales en toda la Ciudad Autónoma de Buenos Aires (CABA) y Zona Sur del Gran Buenos Aires.</p></div></div><div></div></p>
+          <p>Realizamos trabajos en casas, departamentos y locales comerciales en toda la Ciudad Autónoma de Buenos Aires (CABA) y Zona Sur del Gran Buenos Aires.</p>
           <p>Escribinos por WhatsApp, pasanos la zona de tu propiedad y te orientamos enseguida con los valores y fechas disponibles.</p>
           <a class="btn-accent" href="https://wa.me/541178241929" target="_blank" rel="noopener">Escribir por WhatsApp</a>
         </div>
@@ -1094,12 +1163,36 @@ footer {
     timer = setInterval(function(){ showSlide(current + 1); }, 6000);
   }
 
-  document.querySelector('#mainSlider .prev').onclick = function(){ showSlide(current - 1); startAuto(); };
-  document.querySelector('#mainSlider .next').onclick = function(){ showSlide(current + 1); startAuto(); };
+  var prevBtn = document.querySelector('#mainSlider .prev');
+  var nextBtn = document.querySelector('#mainSlider .next');
+  if(prevBtn && nextBtn) {
+    prevBtn.onclick = function(){ showSlide(current - 1); startAuto(); };
+    nextBtn.onclick = function(){ showSlide(current + 1); startAuto(); };
+  }
+  
   dots.forEach(function(dot, idx){
     dot.onclick = function(){ showSlide(idx); startAuto(); };
   });
   startAuto();
+
+  // MENU MOVIL DRAWER
+  var mobileToggle = document.getElementById('mobileToggle');
+  var mobileDrawer = document.getElementById('mobileDrawer');
+  var mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+  if(mobileToggle && mobileDrawer){
+    mobileToggle.addEventListener('click', function(){
+      mobileToggle.classList.toggle('active');
+      mobileDrawer.classList.toggle('open');
+    });
+
+    mobileLinks.forEach(function(link){
+      link.addEventListener('click', function(){
+        mobileToggle.classList.remove('active');
+        mobileDrawer.classList.remove('open');
+      });
+    });
+  }
 
   // FORMULARIO WHATSAPP
   var waBase = 'https://wa.me/541178241929?text=';
@@ -1115,7 +1208,7 @@ footer {
     window.open(waBase + encodeURIComponent(msg), '_blank');
   };
 
-  // FONDO ANIMADO SUTIL BLANCO Y GRIS PLATINO
+  // FONDO ANIMADO SUTIL
   var canvas = document.getElementById('lightMeshCanvas');
   var ctx = canvas.getContext('2d');
   var w, h;
